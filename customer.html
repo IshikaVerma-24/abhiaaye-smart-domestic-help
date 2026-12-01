@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <div>
+        <h1>Welcome, {{ name }} 👋</h1>
+        <p>Book trusted domestic help with live tracking and SOS safety.</p>
+    </div>
+    <button class="sos" onclick="sendSOS()">🆘 SOS</button>
+</div>
+
+<section class="grid">
+    <div class="card">
+        <h2>Book a Helper</h2>
+        <div class="payment-note">💳 UPI only • Secure Razorpay checkout</div>
+        <label>Task</label>
+        <select id="task">
+            <option>Cleaning</option>
+            <option>Cooking</option>
+            <option>Utensil cleaning</option>
+            <option>Full-time domestic help</option>
+            <option>Other household work</option>
+        </select>
+        <p id="taskPrice" class="price-line"></p>
+        <label>Address</label>
+        <input id="address" placeholder="Enter service address">
+
+        <h3>Online Helpers</h3>
+        <div id="helpers"></div>
+        <button onclick="createBooking()">Request Help</button>
+        <p id="bookingMsg" class="message"></p>
+    </div>
+
+    <div class="card">
+        <h2>My Bookings</h2>
+        <div id="bookings"></div>
+    </div>
+</section>
+
+<div class="card">
+    <h2>Live Helper Tracking</h2>
+    <div id="map"></div>
+    <p class="muted">Location refreshes automatically while the helper shares GPS.</p>
+</div>
+
+<script src="{{ url_for('static', filename='js/customer.js') }}"></script>
+{% endblock %}

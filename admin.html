@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <div>
+        <h1>Admin Dashboard</h1>
+        <p>Monitor users, bookings and safety alerts.</p>
+    </div>
+</div>
+
+<div class="stats" id="stats"></div>
+
+<section class="card">
+    <h2>Users</h2>
+    <div id="users"></div>
+</section>
+
+<section class="card">
+    <h2>Bookings</h2>
+    <div id="adminBookings"></div>
+</section>
+
+<section class="card">
+    <h2>💳 Payments & Commission</h2>
+    <div id="payments"></div>
+</section>
+
+<section class="card">
+    <h2>🆘 SOS Alerts</h2>
+    <div id="sos"></div>
+</section>
+
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}
